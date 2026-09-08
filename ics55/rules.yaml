@@ -1,0 +1,28 @@
+# Selection rules derived from the facts in this directory. Tooling reads these
+# rather than hard-coding thresholds.
+pdk: ics55
+kind: rules
+
+storage:
+  # Flip-flop array area for a 32-bit-wide memory, fitted over depths 8..256.
+  flops: { model: affine, fixed: 691.0, per_bit: 11.125 }
+  # Above this, a macro wins. Provisional: it was derived against a fixed 256x32 macro
+  # before we knew the compiler generates arbitrary sizes, and the compiler's own area
+  # figures disagree with the shipped LEF by 2.7x. E24 settles it.
+  macro_crossover_bits: 896
+  macro_crossover_words32: 28
+  status: provisional
+  exception:
+    kind: content-addressable
+    rule: "The crossover applies only to storage read one entry at a time by address.
+            TLBs, cache tag arrays and MAC learning tables compare all entries in
+            parallel. A single-port SRAM cannot do that, so they stay in flip-flops
+            with comparators regardless of size."
+
+reset:
+  # A reset costs 52% per bit, so it is opt-in rather than default.
+  default: none
+
+analogue:
+  on_chip_converter: false
+  pad_path: true

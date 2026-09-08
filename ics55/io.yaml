@@ -1,0 +1,49 @@
+# ICS55 IO pad facts. Read from the PDK at
+# IP/IO/ICsprout_55LLULP1233_IO_251013, 2026-09-08.
+pdk: ics55
+kind: io
+
+# The whole library has four functional pads. Everything else is power and filler.
+pads:
+  PBMUX:
+    cell: P65_1233_PBMUX
+    role: bidirectional digital
+    ports:
+      C:   { dir: out,   meaning: data to core }
+      I:   { dir: in,    meaning: data from core }
+      OE:  { dir: in,    meaning: output enable }
+      IE:  { dir: in,    meaning: input enable }
+      OD:  { dir: in,    meaning: open drain }
+      PU:  { dir: in,    meaning: pull up }
+      PD:  { dir: in,    meaning: pull down }
+      CS:  { dir: in,    meaning: schmitt trigger select }
+      DS0: { dir: in,    meaning: drive strength bit 0 }
+      DS1: { dir: in,    meaning: drive strength bit 1 }
+      A:   { dir: inout, meaning: analogue path to the pad }
+    provides: [direction, open_drain, pull_up, pull_down, drive_strength_4, schmitt, analogue]
+
+  PAR:
+    cell: P65_1233_PAR
+    role: analogue only
+    ports: { A: {dir: inout}, PAD: {dir: inout}, VDDA: {dir: inout}, VSSA: {dir: inout} }
+    note: "rtran(PAD, A) with its own analogue supplies"
+
+  PAR_5:
+    cell: P65_1233_PAR_5
+    role: analogue only
+    note: "as PAR but a direct tran rather than rtran"
+
+  PWE:
+    cell: P65_1233_PWE
+    role: write enable / test
+
+implications:
+  # These are pad pins, not logic we have to build. A GPIO only needs one register bit
+  # per pin (two for drive strength) and the wires.
+  gpio_registers_available: [dir, open_drain, pull_up, pull_down, drive_strength, schmitt]
+  analogue:
+    on_chip_converter: false
+    note: "There is no ADC or DAC macro on this process. The catalogue's three macros are
+           SRAM, PLL and DDR PHY. What the pads do offer is an analogue path, so pins can
+           be routed to an off-chip converter or, later, to a third-party analogue macro.
+           A GPIO feature that exposes that path is real; an on-chip converter is not."

@@ -1,0 +1,43 @@
+# ICS55 standard cell facts. Measured from the library shipped with the ecc PDK
+# at IP/STD_cell/ics55_LLSC_H7C_V1p10C100, 2026-09-07.
+pdk: ics55
+kind: cells
+
+row_height_um: 1.4
+cell_count: 785
+mean_cell_area_um2: 4.33
+
+flops:
+  # A reset costs 52% more silicon per bit. Registers therefore default to no reset
+  # in generated code; a reset is opt-in.
+  no_reset:   { cell: DFFNQX1H7L, area_um2: 6.44 }
+  with_reset: { cell: DFFNRX1H7L, area_um2: 9.80 }
+  reset_penalty: 0.52
+
+synthesis:
+  # Post-synthesis mixed average, used only for back-of-envelope sizing.
+  mean_cell_area_um2: 3.2
+  utilisation: 0.70
+
+budget:
+  # Free tier and paid ceiling for the ECOS shuttle, translated into core area.
+  free_instances: 100000
+  paid_instances: 150000
+  free_core_mm2: 0.46
+  paid_core_mm2: 0.69
+  note: "Whether the instance count includes fill/decap/tap is unconfirmed. nanoNPU's
+         sky130 signoff showed 140880 total against 58282 functional cells, a 2.4x
+         spread, so this matters."
+
+reference_designs:
+  # Calibration points for judging whether something fits.
+  picorv32:            { instances: 10000 }
+  rocket_small_1core:  { instances: 145000, note: "one core fills the free budget" }
+  rocket_1core_rv64gc: { instances: 899000 }
+  vortex_min:          { instances: 952000, note: "GPGPU overshoots by 6x" }
+  nanonpu_8x8_int8:    { functional_cells: 58282, flops: 5323, macros: 0 }
+
+frequency:
+  max_mhz_without_pll: 100
+  note: "Our ceiling, not the process ceiling. 100 MHz is ample for 100BASE-TX:
+         RMII needs 50 MHz, and a 32-bit path at 100 MHz carries 3.2 Gbps."

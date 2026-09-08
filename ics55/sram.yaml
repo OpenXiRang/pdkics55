@@ -1,0 +1,53 @@
+# ICS55 single-port SRAM compiler facts.
+# Source: factory.openecos.com/ip/sram, measured 2026-09-08 by sweeping the configurator.
+pdk: ics55
+kind: sram
+generator: TMHDSPZ055ABA
+
+# Instance name is fully derivable, so tooling can compose it rather than keep a table.
+naming: "TMHDSPZ055ABA_V{vt}L{low_power}R{redundancy}_{words}X{bits}M{mux}W{write_mode}F{bus_format}"
+
+constraints:
+  words: { min: 32, max: 4096, step: 32 }
+  bits:
+    # Upper bound halves as the column mux doubles.
+    mux4:  { min: 2, max: 160 }
+    mux8:  { min: 2, max: 80 }
+    mux16: { min: 2, max: 40 }
+    mux32: { min: 2, max: 20 }
+  mux: [4, 8, 16, 32]
+  capacity_max_bits: 655360   # 640 Kb at mux 4
+
+area:
+  # Depends only on total bit count. Verified across four shape pairs: 512x160 and
+  # 2560x32 both give 71104; 2048x160 and 4096x80 both give 212416. Deviation < 0.1%.
+  # Column mux moves area by under 1% and is ignored here.
+  model: affine
+  fixed: 24000.0        # um2
+  per_bit: 0.5752       # um2
+  status: unverified    # see conflicts below
+  measured: "2026-09-08"
+
+options:
+  # Multipliers on the area or frequency of the base configuration.
+  low_power:  { name: "Nap, retention, power-down", area_mult: 1.056, code: "L2" }
+  redundancy: { name: "Column repair",              area_mult: 1.042, code: "R3" }
+  vt_fast:    { name: "Higher speed",               freq_mult: 1.13,  code: "V2" }
+  # Write mode, bus format and power ring change neither area nor frequency.
+
+timing:
+  # Worst measured corner on the largest configuration. Far above the 100 MHz target,
+  # so SRAM timing does not constrain designs on this process.
+  example: { config: "4096X160M4", tt_25c_mhz: 262, ss_1p08v_m40c_mhz: 178 }
+
+conflicts:
+  # The configurator and the shipped macro disagree by 2.7x. Until this is settled by
+  # generating packages and reading their LEF, neither number may drive a design choice.
+  - a: { source: "online configurator", config: "256X32M8", area_um2: 28805 }
+    b: { source: "downloaded LEF SIZE 298.830 x 35.555", config: "256X32M8", area_um2: 10626 }
+    ratio: 2.71
+    resolution: "E24 - generate 32X32/256X32/1024X32/4096X32, read LEF and Liberty"
+
+licence:
+  status: unresolved
+  note: "Catalog states 'License being finalized'. Not a settled asset for tapeout."
