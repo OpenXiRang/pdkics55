@@ -1,0 +1,108 @@
+# ICS55 PLL_TOP hard macro facts.
+# Source: https://github.com/openecos-projects/ics55_ecos_pll (PLL_V02p1), verified 2026-12-05.
+pdk: ics55
+kind: pll
+cell: PLL_TOP
+version: PLL_V02p1
+source: https://github.com/openecos-projects/ics55_ecos_pll
+
+physical:
+  width_um: 200.0
+  height_um: 120.0
+  area_um2: 24000.0
+  metal_power: MET5
+  pin_pitch_um: 0.51
+
+electrical:
+  supply_v: [1.08, 1.20, 1.32]
+  temp_c: [-40, 25, 125]
+  startup_us: 15
+  current_ua: 1500
+  jitter_ps: 30
+  duty_pct: [45, 55]
+
+constraints:
+  refclk_mhz: [5, 40]
+  vco_mhz: [500, 1200]
+  n: [17, 255]
+  select: [0, 1]
+  od:
+    "00": 1
+    "01": 2
+    "10": 4
+    "11": 8
+  formula: "fvco = fref * n * (1 if select == 0 else 2); fckout = fvco / dout; fcktst = fvco / 64"
+
+ports:
+  - { name: AVDD, dir: inout, kind: power }
+  - { name: AVSS, dir: inout, kind: ground }
+  - { name: DVDD, dir: inout, kind: power }
+  - { name: DVSS, dir: inout, kind: ground }
+  - { name: DVDD_DRV, dir: inout, kind: power }
+  - { name: DVSS_DRV, dir: inout, kind: ground }
+  - { name: REFCLK, dir: input, width: 1 }
+  - { name: EN, dir: input, width: 1 }
+  - { name: BP, dir: input, width: 1 }
+  - { name: N, dir: input, width: 8 }
+  - { name: SELECT, dir: input, width: 1 }
+  - { name: OD, dir: input, width: 2 }
+  - { name: CKOUT1, dir: output, width: 1 }
+  - { name: CKOUT2, dir: output, width: 1 }
+  - { name: CKTST, dir: output, width: 1 }
+
+views:
+  lef: lef/PLL_TOP.lef
+  lib:
+    - lib/PLL_TOP_min.lib
+    - lib/PLL_TOP_typ.lib
+    - lib/PLL_TOP_max.lib
+  verilog_behavioral: verilog/PLL_TOP.behavioral.v
+  verilog_blackbox: verilog/PLL_TOP.blackbox.v
+  timing_note: "Liberty files contain cell and pin data without timing arcs; add create_generated_clock in SDC."
+
+recipes:
+  usb2_fs_48m:
+    refclk_mhz: 24
+    n: 32
+    select: 0
+    od: "11"
+    vco_mhz: 768
+    ckout_mhz: 96
+    post_div: 2
+    target_mhz: 48
+  usb2_fs_48m_12m_ref:
+    refclk_mhz: 12
+    n: 64
+    select: 0
+    od: "11"
+    vco_mhz: 768
+    ckout_mhz: 96
+    post_div: 2
+    target_mhz: 48
+  usb2_ulpi_60m:
+    refclk_mhz: 20
+    n: 48
+    select: 0
+    od: "11"
+    vco_mhz: 960
+    ckout_mhz: 120
+    post_div: 2
+    target_mhz: 60
+  rmii_50m:
+    refclk_mhz: 25
+    n: 32
+    select: 0
+    od: "11"
+    vco_mhz: 800
+    ckout_mhz: 100
+    post_div: 2
+    target_mhz: 50
+  sys_100m:
+    refclk_mhz: 25
+    n: 32
+    select: 0
+    od: "11"
+    vco_mhz: 800
+    ckout_mhz: 100
+    post_div: 1
+    target_mhz: 100
