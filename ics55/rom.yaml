@@ -1,0 +1,37 @@
+# ICS55 single-port ROM compiler facts.
+# Source: factory.openecos.com/ip/rom, openecos-projects/ics55_ecos_rom.
+pdk: ics55
+kind: rom
+generator: TMVROMZ055AAA
+compiler_url: https://factory.openecos.com/ip/rom
+repository: https://github.com/openecos-projects/ics55_ecos_rom
+
+constraints:
+  words: { min: 256, max: 2048 }
+  bits: { min: 4, max: 128 }
+  mux: [8, 16, 32]
+  banks: [1, 2, 4]
+  capacity_max_bits: 1048576   # 1 Mbit (128 KiB)
+
+options:
+  thresholds: [balanced, lower_leakage]
+  power_modes: [standard, power_down]
+  power_ring: [none, power_ports, m3_m4_ring]
+  bus_format: ["A[0]", "A0"]
+
+deliverables:
+  corners: 8   # TT 1.20V 25/85C, FF 1.32V -40/0/125C, SS 1.08V -40/0/125C
+  views: [doc, lef, lib, verilog, power]
+  romcode_flow: "All-zero .romcode for simulation; custom ROM content layout via tapeout order note."
+
+anchor:
+  config: "1024x32 m8 b1"
+  corner: tt_1p20v_25c
+  area_um2: 8294.0
+  fmax_mhz: 601.7
+  tacc_ns: 1.12
+  dyn_ua_mhz: 3.11
+
+licence:
+  status: unresolved
+  note: "Catalog states 'License being finalized'. Not a settled asset for tapeout."

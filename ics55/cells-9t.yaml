@@ -1,0 +1,27 @@
+# ICS55 v2 (9T) multi-Vt standard cell libraries.
+# Source: openecos-projects/icsprout55-pdk (main branch, VERSION=ics55-v2), Apache-2.0.
+pdk: ics55
+kind: stdcell_v2
+pdk_version: ics55-v2
+track_height: 9T
+repository: https://github.com/openecos-projects/icsprout55-pdk
+license: Apache-2.0
+
+libraries:
+  hvt:
+    name: ICsprout55_SC9T_BASIC_HVT
+    path: IP/STD_cell/ICsprout55_SC9T_BASIC_HVT
+    role: low leakage
+  svt:
+    name: ICsprout55_SC9T_BASIC_SVT
+    path: IP/STD_cell/ICsprout55_SC9T_BASIC_SVT
+    role: balanced default
+  lvt:
+    name: ICsprout55_SC9T_BASIC_LVT
+    path: IP/STD_cell/ICsprout55_SC9T_BASIC_LVT
+    role: high speed
+
+v1_legacy:
+  branch: ics55-v1
+  track_height: 7T
+  library: ics55_LLSC_H7C_V1p10C100

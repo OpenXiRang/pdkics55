@@ -26,3 +26,35 @@ reset:
 analogue:
   on_chip_converter: false
   pad_path: true
+
+templates:
+  mpw_v1:
+    min_die_mm: [1.0, 1.0]
+    input: gds
+    hard_macros: allowed
+  mpc_frame_v1:
+    area_mm2: [0.001, 1.0]
+    input: [def, gate_verilog]
+    total_pads: 116
+    package_pins: 96
+    user_bidir_ios: 73
+    hard_macros: forbidden
+    repository: https://github.com/openecos-projects/mpc-frame
+  osoc_v1:
+    input: [def, gate_verilog]
+    hard_macros: forbidden
+
+shuttles:
+  ECOS55-2704:
+    status: taking_orders
+    templates: [mpw-v1]
+    deadline: "2027-04-18"
+    est_tapeout: "2027-04-30"
+    est_shipping: "2027-08-15"
+
+lec:
+  tool: openecos-projects/kepler-formal
+
+phy_gaps:
+  - usb2_phy   # Use pad-direct FS (12 MHz / 48 MHz PLL_TOP) or external ULPI PHY
+  - serdes_phy # No SerDes hard macro in ICS55; use soft/PIPE PCS or FPGA GTH/GTX

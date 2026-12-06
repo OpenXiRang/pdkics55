@@ -3,6 +3,8 @@
 pdk: ics55
 kind: sram
 generator: TMHDSPZ055ABA
+compiler_url: https://factory.openecos.com/ip/sram
+repository: https://github.com/openecos-projects/ics55_ecos_sram
 
 # Instance name is fully derivable, so tooling can compose it rather than keep a table.
 naming: "TMHDSPZ055ABA_V{vt}L{low_power}R{redundancy}_{words}X{bits}M{mux}W{write_mode}F{bus_format}"
@@ -33,12 +35,15 @@ options:
   low_power:  { name: "Nap, retention, power-down", area_mult: 1.056, code: "L2" }
   redundancy: { name: "Column repair",              area_mult: 1.042, code: "R3" }
   vt_fast:    { name: "Higher speed",               freq_mult: 1.13,  code: "V2" }
+  bit_write_mask: true
+  power_ring: [none, power_ports, m3_m4_ring]
   # Write mode, bus format and power ring change neither area nor frequency.
 
 timing:
   # Worst measured corner on the largest configuration. Far above the 100 MHz target,
   # so SRAM timing does not constrain designs on this process.
   example: { config: "4096X160M4", tt_25c_mhz: 262, ss_1p08v_m40c_mhz: 178 }
+  factory_anchor: { config: "1024x80 m4_ww", corner: tt_1p20v_25c, area_um2: 57644.0, fmax_mhz: 478.93, tacc_ns: 1.711, dyn_ua_mhz: 12.94 }
 
 conflicts:
   # The configurator and the shipped macro disagree by 2.7x. Until this is settled by

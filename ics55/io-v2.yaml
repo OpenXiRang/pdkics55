@@ -1,0 +1,18 @@
+# ICS55 v2 IO pad library (IC055L_GPIO3P3V).
+# Source: openecos-projects/icsprout55-pdk IP/IO/cell_list/IC055L_GPIO3P3V_CDG.txt, Apache-2.0.
+pdk: ics55
+kind: io_v2
+library: IC055L_GPIO3P3V_CDG
+repository: https://github.com/openecos-projects/icsprout55-pdk
+license: Apache-2.0
+
+pads:
+  digital_bidir: [PDBSDU]
+  digital_input: [PDISDU]
+  analog: [PANA2, PANA2C, PANA2I]
+  oscillator: [POSCX, POSCXFR]
+  power_core: [PVDD1, PVDD2, PVSS1, PVSS2, PVSS3]
+  power_analog: [PVDDANA1, PVDDANA1C, PVDDANA1I, PVDDANA2, PVDDANA2C, PVDDANA2I, PVSSANA1, PVSSANA1C, PVSSANA1I, PVSSANA2, PVSSANA2C, PVSSANA2I, PVSSANA3, PVSSANA3C]
+  power_poc: [PVDDPOC]
+  esd_clamp: [PCLAMP, PCLAMPC]
+  structural: [PCORNER, PCUT, PFILL0001, PFILL0005, PFILL001, PFILL01, PFILL1, PFILL2, PFILL5, PFILL10]

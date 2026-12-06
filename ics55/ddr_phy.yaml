@@ -1,0 +1,26 @@
+# ICS55 55nm DDR3/DDR2 PHY hard macro facts.
+# Source: openecos-projects/55nm-ddr3-ddr2-phy (uid: ip-000017), submodule of icsprout55-pdk.
+pdk: ics55
+kind: ddr_phy
+uid: ip-000017
+repository: https://github.com/openecos-projects/55nm-ddr3-ddr2-phy
+interface: dfi
+paired_controller: Tape-Out/ddrc
+
+standards:
+  ddr3: [DDR3-800, DDR3-1066, DDR3-1333, DDR3-1600]
+  ddr2: [DDR2-667, DDR2-800, DDR2-1066]
+
+clocks_mhz:
+  controller: [166, 400]
+  sdram: [333, 800]
+
+status: in-verification
+deliverables:
+  phy_macro: absent
+  timing_models: absent
+  rtl_or_behavior_model: absent
+
+licence:
+  status: unresolved
+  note: "Proprietary or undetermined; artifacts not yet published in upstream repo."
