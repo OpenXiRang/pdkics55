@@ -1,0 +1,62 @@
+target: pdkics55
+unit: um2
+metric: um2
+base:
+  fixed: 24000.0
+margin: 0.05
+error:
+  bound: 0.05
+  sign: over
+corner:
+  pdk: ics55
+  freq_mhz: 100
+  toolchain: bsc 2026.01 · yosys 0.68 · ecc 0.1.0a12
+entries:
+  xrabi:
+    base:
+      fixed: 25.0
+    error:
+      bound: 0.07
+      sign: over
+  xrchan:
+    base:
+      fixed: 120.0
+    error:
+      bound: 0.05
+      sign: over
+  amba:
+    base:
+      fixed: 100.0
+    error:
+      bound: 0.05
+      sign: over
+  tilelink:
+    base:
+      fixed: 357.04
+    error:
+      bound: 0.05
+      sign: over
+  wishbone:
+    base:
+      fixed: 126.88
+    error:
+      bound: 0.05
+      sign: over
+  bridge:
+    base:
+      fixed: 966.32
+    error:
+      bound: 0.05
+      sign: over
+  noc:
+    base:
+      fixed: 29655.47
+    error:
+      bound: 0.05
+      sign: over
+  xbar:
+    base:
+      fixed: 840.0
+    error:
+      bound: 0.10
+      sign: over

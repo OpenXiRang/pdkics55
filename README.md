@@ -1,42 +1,46 @@
 <div align="center">
 
-<h1>pdk</h1>
+<h1>pdkics55</h1>
 
-<a href="https://github.com/Tape-Out/xrspec"><img alt="spec" src="https://img.shields.io/badge/spec-v0.3-4C6A92?style=flat-square"></a>
+<a href="https://github.com/OpenXiRang/xrspec"><img alt="spec" src="https://img.shields.io/badge/spec-v2.0.0-4C6A92?style=flat-square"></a>
+<img alt="kind" src="https://img.shields.io/badge/kind-target-5E81AC?style=flat-square">
 <a href="LICENSE-MIT"><img alt="MIT" src="https://img.shields.io/badge/MIT-5E81AC?style=flat-square"></a>
 <a href="LICENSE-APACHE"><img alt="Apache-2.0" src="https://img.shields.io/badge/Apache--2.0-6D8CB5?style=flat-square"></a>
 <a href="LICENSE-MULAN"><img alt="MulanPSL-2.0" src="https://img.shields.io/badge/MulanPSL--2.0-8FC6D6?style=flat-square"></a>
 
-<sub>55nm process design kit metadata, cell libraries, and hard macro wrappers for Tape-Out.</sub>
+<sub>ICS55 (55nm) TechABI target provider, macro metadata, and PriceABI calibration package for OpenXiRang.</sub>
 
 </div>
 
 <hr>
 
-<h3>Included Views</h3>
+### Capabilities
+
+`provides`: `tech.sram`, `tech.pad`, `tech.clk`, `tech.pwr`, `tech.phy`, `tech.flow`.
+
+### Included Views
 
 <div align="center">
 <table>
 <tr><th align="center" valign="middle"><small>Component</small></th><th align="center" valign="middle"><small>Description</small></th></tr>
-<tr><td align="center" valign="middle"><small><code>ICS55 v1 / v2</code></small></td><td align="center" valign="middle"><small>7-track and 9-track standard cell timing and physical views</small></td></tr>
-<tr><td align="center" valign="middle"><small><code>IC055L_GPIO3P3V</code></small></td><td align="center" valign="middle"><small>3.3V digital and analog I/O pad cells</small></td></tr>
-<tr><td align="center" valign="middle"><small><code>TMHDSPZ055ABA / TMVROMZ055AAA</code></small></td><td align="center" valign="middle"><small>Compiled 55nm SRAM and ROM memory macro wrappers</small></td></tr>
-<tr><td align="center" valign="middle"><small><code>Ics55PllTop.bsv</code></small></td><td align="center" valign="middle"><small>Bluespec wrapper and behavioral model for the 55nm PLL macro</small></td></tr>
-<tr><td align="center" valign="middle"><small><code>55nm-ddr3-ddr2-phy</code></small></td><td align="center" valign="middle"><small>DDR2/DDR3 PHY timing and pin integration views</small></td></tr>
+<tr><td align="center" valign="middle"><small><code>hwsrc/Ics55Tech.bsv</code></small></td><td align="center" valign="middle"><small>TechABI providers for SRAM, IO Pad, Clock, Power, and PHY sockets</small></td></tr>
+<tr><td align="center" valign="middle"><small><code>price/pdkics55.yaml</code></small></td><td align="center" valign="middle"><small>ICS55 PriceABI calibration table (100 MHz corner)</small></td></tr>
+<tr><td align="center" valign="middle"><small><code>ics55/*.yaml</code></small></td><td align="center" valign="middle"><small>Standard cell, SRAM/ROM compiler, PLL_TOP, DDR PHY, and IO cell facts</small></td></tr>
 </table>
 </div>
 
 <hr>
 
-<h3>Usage</h3>
+### Usage
 
 ```console
-$ ran lint pdk
-$ ran build <target> --pdk pdk
+$ ran lint pdkics55
+$ ran test pdkics55
+$ ran build <target> --target pdkics55
 ```
 
 <hr>
 
-<h3>License</h3>
+### License
 
 Licensed under [MIT](LICENSE-MIT), [Apache-2.0](LICENSE-APACHE), or [MulanPSL-2.0](LICENSE-MULAN).
