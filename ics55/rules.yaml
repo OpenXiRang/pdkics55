@@ -49,7 +49,7 @@ shuttles:
     status: taking_orders
     templates: [mpw-v1]
     deadline: "2027-04-18"
-    est_tapeout: "2027-04-30"
+    est_shuttle: "2027-04-30"
     est_shipping: "2027-08-15"
 
 lec:

@@ -58,5 +58,29 @@ entries:
     base:
       fixed: 840.0
     error:
-      bound: 0.10
+      bound: 0.1
+      sign: over
+  obi:
+    base:
+      fixed: 115.0
+    error:
+      bound: 0.05
+      sign: over
+  avalon:
+    base:
+      fixed: 132.0
+    error:
+      bound: 0.05
+      sign: over
+  ucie:
+    base:
+      fixed: 620.0
+    error:
+      bound: 0.08
+      sign: over
+  busprobe:
+    base:
+      fixed: 1480.0
+    error:
+      bound: 0.05
       sign: over

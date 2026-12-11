@@ -22,7 +22,7 @@ options:
 deliverables:
   corners: 8   # TT 1.20V 25/85C, FF 1.32V -40/0/125C, SS 1.08V -40/0/125C
   views: [doc, lef, lib, verilog, power]
-  romcode_flow: "All-zero .romcode for simulation; custom ROM content layout via tapeout order note."
+  romcode_flow: "All-zero .romcode for simulation; custom ROM content layout via foundry order note."
 
 anchor:
   config: "1024x32 m8 b1"
@@ -34,4 +34,4 @@ anchor:
 
 licence:
   status: unresolved
-  note: "Catalog states 'License being finalized'. Not a settled asset for tapeout."
+  note: "Catalog states 'License being finalized'. Not a settled asset for foundry signoff."
