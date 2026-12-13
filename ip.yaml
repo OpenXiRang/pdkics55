@@ -2,8 +2,16 @@ name: pdkics55
 version: 0.1.0
 spec: '2.0'
 kind: target
+layer: X-Target
 lang:
 - bsv
+identity:
+  slug: pdkics55-openxirang-target
+  display_name: ICS55 55nm Physical Target Provider
+  summary: ICS55 TechABI physical socket implementations, macro metadata, and PriceABI
+    calibration curves.
+  category: infrastructure
+  maturity: simulated
 provides:
 - tech.sram
 - tech.pad
@@ -13,9 +21,3 @@ provides:
 - tech.flow
 deps:
   xrabi: ^0.1
-identity:
-  slug: pdkics55-openxirang-target
-  display_name: ICS55 55nm Physical Target Provider
-  summary: ICS55 TechABI physical socket implementations, macro metadata, and PriceABI calibration curves.
-  category: infrastructure
-  maturity: simulated
