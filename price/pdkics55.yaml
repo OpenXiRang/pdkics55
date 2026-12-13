@@ -10,7 +10,7 @@ error:
 corner:
   pdk: ics55
   freq_mhz: 100
-  toolchain: bsc 2026.01 · yosys 0.68 · ecc 0.1.0a12
+  toolchain: bsc 2026.01 · yosys (ecc 0.1.0a12) · icsprout55 v1.10.102
 entries:
   xrabi:
     base:
@@ -84,3 +84,699 @@ entries:
     error:
       bound: 0.05
       sign: over
+  aclint:
+    base:
+      fixed: 2592.52
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  acpi:
+    base:
+      fixed: 2133.6
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  adc:
+    base:
+      fixed: 1088.92
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  ainfo:
+    base:
+      fixed: 27.44
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  alerthdl:
+    base:
+      fixed: 1023.68
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  apic:
+    base:
+      fixed: 14648.48
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  aplic:
+    base:
+      fixed: 18612.16
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  audio:
+    base:
+      fixed: 3820.04
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  cache:
+    base:
+      fixed: 17777.76
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  can:
+    base:
+      fixed: 17032.4
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  cordic:
+    base:
+      fixed: 6996.08
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  crc:
+    base:
+      fixed: 4537.12
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  cvfpu:
+    base:
+      fixed: 14446.04
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  cxl:
+    base:
+      fixed: 12024.88
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  dac:
+    base:
+      fixed: 3136.28
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  ddrc:
+    base:
+      fixed: 3676.4
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  dma:
+    base:
+      fixed: 4702.88
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  dvp:
+    base:
+      fixed: 6595.12
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  efuse:
+    base:
+      fixed: 7987.84
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  ela:
+    base:
+      fixed: 14692.16
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  espi:
+    base:
+      fixed: 9533.44
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  eswitch:
+    base:
+      fixed: 91288.4
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  etherbone:
+    base:
+      fixed: 16006.48
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  evunit:
+    base:
+      fixed: 1830.92
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  fec:
+    base:
+      fixed: 5742.8
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  fir:
+    base:
+      fixed: 62068.16
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  gic:
+    base:
+      fixed: 7771.4
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  gpio:
+    base:
+      fixed: 2107.0
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  hda:
+    base:
+      fixed: 1950.2
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  hdmi:
+    base:
+      fixed: 3253.6
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  hwpe:
+    base:
+      fixed: 10967.88
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  hyperbus:
+    base:
+      fixed: 14885.64
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  i2c:
+    base:
+      fixed: 2224.04
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  imsic:
+    base:
+      fixed: 2821.0
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  iommu:
+    base:
+      fixed: 5324.76
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  iopmp:
+    base:
+      fixed: 10567.76
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  ipmi:
+    base:
+      fixed: 1925.56
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  iso7816:
+    base:
+      fixed: 1330.0
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  jesd204:
+    base:
+      fixed: 1820.0
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  keymgr:
+    base:
+      fixed: 4361.56
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  lcctrl:
+    base:
+      fixed: 1458.24
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  lcdc:
+    base:
+      fixed: 4234.72
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  lpic:
+    base:
+      fixed: 4023.6
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  mbox:
+    base:
+      fixed: 824.6
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  mil1553:
+    base:
+      fixed: 3339.0
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  mipi:
+    base:
+      fixed: 2666.44
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  nand:
+    base:
+      fixed: 669.2
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  nvme:
+    base:
+      fixed: 29539.16
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  onew:
+    base:
+      fixed: 1493.8
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  otbn:
+    base:
+      fixed: 15631.84
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  pattgen:
+    base:
+      fixed: 2463.44
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  pcie:
+    base:
+      fixed: 15620.08
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  pflash:
+    base:
+      fixed: 26737.48
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  pinmux:
+    base:
+      fixed: 5171.32
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  pmu:
+    base:
+      fixed: 2046.8
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  ps2:
+    base:
+      fixed: 1812.44
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  puf:
+    base:
+      fixed: 10303.72
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  pwm:
+    base:
+      fixed: 3168.2
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  qei:
+    base:
+      fixed: 2702.28
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  qmem:
+    base:
+      fixed: 2584.96
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  rcu:
+    base:
+      fixed: 1314.6
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  rng:
+    base:
+      fixed: 1160.6
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  rocc:
+    base:
+      fixed: 2915.36
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  rom:
+    base:
+      fixed: 68.32
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  rtc:
+    base:
+      fixed: 3028.48
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  rvdbg:
+    base:
+      fixed: 2885.68
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  rvtrace:
+    base:
+      fixed: 14127.96
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  sata:
+    base:
+      fixed: 2491.72
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  scsi:
+    base:
+      fixed: 25298.28
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  sdhci:
+    base:
+      fixed: 59511.2
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  sdram:
+    base:
+      fixed: 2410.8
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  serdes:
+    base:
+      fixed: 1900.64
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  simdev:
+    base:
+      fixed: 5352.2
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  spacewire:
+    base:
+      fixed: 1022.84
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  spi:
+    base:
+      fixed: 4135.6
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  spis:
+    base:
+      fixed: 3016.44
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  syscon:
+    base:
+      fixed: 2656.92
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  tdc:
+    base:
+      fixed: 3553.2
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  timer:
+    base:
+      fixed: 2552.2
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  tpm:
+    base:
+      fixed: 3926.72
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  tsi:
+    base:
+      fixed: 3345.44
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  typec:
+    base:
+      fixed: 9119.88
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  uart:
+    base:
+      fixed: 3598.28
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  ufs:
+    base:
+      fixed: 29076.6
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  usb:
+    base:
+      fixed: 4726.4
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  virtio:
+    base:
+      fixed: 6595.12
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  wdt:
+    base:
+      fixed: 2161.32
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
