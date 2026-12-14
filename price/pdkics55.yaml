@@ -12,78 +12,6 @@ corner:
   freq_mhz: 100
   toolchain: bsc 2026.01 · yosys (ecc 0.1.0a12) · icsprout55 v1.10.102
 entries:
-  xrabi:
-    base:
-      fixed: 25.0
-    error:
-      bound: 0.07
-      sign: over
-  xrchan:
-    base:
-      fixed: 120.0
-    error:
-      bound: 0.05
-      sign: over
-  amba:
-    base:
-      fixed: 100.0
-    error:
-      bound: 0.05
-      sign: over
-  tilelink:
-    base:
-      fixed: 357.04
-    error:
-      bound: 0.05
-      sign: over
-  wishbone:
-    base:
-      fixed: 126.88
-    error:
-      bound: 0.05
-      sign: over
-  bridge:
-    base:
-      fixed: 966.32
-    error:
-      bound: 0.05
-      sign: over
-  noc:
-    base:
-      fixed: 29655.47
-    error:
-      bound: 0.05
-      sign: over
-  xbar:
-    base:
-      fixed: 840.0
-    error:
-      bound: 0.1
-      sign: over
-  obi:
-    base:
-      fixed: 115.0
-    error:
-      bound: 0.05
-      sign: over
-  avalon:
-    base:
-      fixed: 132.0
-    error:
-      bound: 0.05
-      sign: over
-  ucie:
-    base:
-      fixed: 620.0
-    error:
-      bound: 0.08
-      sign: over
-  busprobe:
-    base:
-      fixed: 1480.0
-    error:
-      bound: 0.05
-      sign: over
   aclint:
     base:
       fixed: 2592.52
@@ -124,6 +52,12 @@ entries:
       sign: over
     sta: true
     note: ecc syn_sta 实测
+  amba:
+    base:
+      fixed: 100.0
+    error:
+      bound: 0.05
+      sign: over
   apic:
     base:
       fixed: 14648.48
@@ -148,6 +82,24 @@ entries:
       sign: over
     sta: true
     note: ecc syn_sta 实测
+  avalon:
+    base:
+      fixed: 132.0
+    error:
+      bound: 0.05
+      sign: over
+  bridge:
+    base:
+      fixed: 966.32
+    error:
+      bound: 0.05
+      sign: over
+  busprobe:
+    base:
+      fixed: 1480.0
+    error:
+      bound: 0.05
+      sign: over
   cache:
     base:
       fixed: 17777.76
@@ -159,6 +111,14 @@ entries:
   can:
     base:
       fixed: 17032.4
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测
+  cohdir:
+    base:
+      fixed: 2082.64
     error:
       bound: 0.05
       sign: over
@@ -460,6 +420,12 @@ entries:
       sign: over
     sta: true
     note: ecc syn_sta 实测
+  noc:
+    base:
+      fixed: 29655.47
+    error:
+      bound: 0.05
+      sign: over
   nvme:
     base:
       fixed: 29539.16
@@ -468,6 +434,12 @@ entries:
       sign: over
     sta: true
     note: ecc syn_sta 实测
+  obi:
+    base:
+      fixed: 115.0
+    error:
+      bound: 0.05
+      sign: over
   onew:
     base:
       fixed: 1493.8
@@ -708,6 +680,12 @@ entries:
       sign: over
     sta: true
     note: ecc syn_sta 实测
+  tilelink:
+    base:
+      fixed: 357.04
+    error:
+      bound: 0.05
+      sign: over
   timer:
     base:
       fixed: 2552.2
@@ -748,6 +726,12 @@ entries:
       sign: over
     sta: true
     note: ecc syn_sta 实测
+  ucie:
+    base:
+      fixed: 620.0
+    error:
+      bound: 0.08
+      sign: over
   ufs:
     base:
       fixed: 29076.6
@@ -780,3 +764,27 @@ entries:
       sign: over
     sta: true
     note: ecc syn_sta 实测
+  wishbone:
+    base:
+      fixed: 126.88
+    error:
+      bound: 0.05
+      sign: over
+  xbar:
+    base:
+      fixed: 840.0
+    error:
+      bound: 0.1
+      sign: over
+  xrabi:
+    base:
+      fixed: 25.0
+    error:
+      bound: 0.07
+      sign: over
+  xrchan:
+    base:
+      fixed: 120.0
+    error:
+      bound: 0.05
+      sign: over
