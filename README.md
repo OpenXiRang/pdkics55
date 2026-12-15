@@ -41,6 +41,13 @@ $ ran build <target> --target pdkics55
 
 <hr>
 
+### Physical Signoff (ICS55 55nm)
+
+- `pnr/gpio/receipt.yaml` (`mkGpioWrap_16`, `ecc 0.1.0a12` `rtl2gds` @ `50 MHz`): `gpio_Harden.gds` (`20,524` B, sha256 `ceb7f39416a4`), `829` cells, `2,112.04 um^2`, post-RCX STA `setup WNS=19.004 ns` (`Fmax=1004 MHz`), `hold WNS=0.254 ns`, `LVS`/`DRC`/`postRouteLec`/`Harden` 全通过。
+- `pnr/rvcore/receipt.yaml` (`mkRvcoreBare_0`, `ecc 0.1.0a12` @ `50 MHz`): `Synthesis`/`Floorplan`/`place`/`CTS`/`legalization`/`Timing optimization` 通过（`22,141` cells，`46,069.52 um^2`，`setup WNS=15.467 ns`，`Fmax=221 MHz`）；默认密度下 `route` 超 `1200s` 有界上限。
+
+<hr>
+
 ### License
 
 Licensed under [MIT](LICENSE-MIT), [Apache-2.0](LICENSE-APACHE), or [MulanPSL-2.0](LICENSE-MULAN).

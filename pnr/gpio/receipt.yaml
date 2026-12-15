@@ -1,0 +1,38 @@
+platform: ics55
+pdk_version: v1.10.102
+design: mkGpioWrap_16
+toolchain: ecc 0.1.0a12 (yosys, dreamplace, sizer, rcx, sta, lvs, drc, harden)
+flow: rtl2gds
+frequency_mhz: 50.0
+gds_file: gpio_Harden.gds
+gds_bytes: 20524
+gds_sha256: ceb7f39416a4b04cc5f1d1402c1d9816357d0da9af7d01a8d8db1248ec436363
+cells: 829
+area_um2: 2112.04
+seq_area_um2: 985.6
+timing:
+  step: sta
+  setup_wns_ns: 19.004
+  setup_tns_ns: 0.0
+  fmax_mhz: 1004
+  hold_wns_ns: 0.254
+  hold_tns_ns: 0.0
+power_uw:
+  dynamic_uw: 102.954
+  leakage_uw: 0.029139
+signoff_steps:
+  synthesis: success
+  floorplan: success
+  place: success
+  cts: success
+  legalization: success
+  timing_optimization: success
+  route: success
+  filler: success
+  rcx: success
+  sta: success
+  lvs: success
+  postRouteLec: success
+  drc: success
+  harden: success
+  initial_lec: incomplete (50 proven, 17 unproven)

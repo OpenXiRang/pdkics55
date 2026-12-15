@@ -1,0 +1,27 @@
+platform: ics55
+pdk_version: v1.10.102
+design: mkRvcoreBare_0
+toolchain: ecc 0.1.0a12 (yosys, dreamplace, sizer)
+flow: rtl2gds (stopped at route after 1200s detail-route cap at default core_util)
+frequency_mhz: 50.0
+cells: 22141
+area_um2: 46069.52
+seq_area_um2: 10515.12
+timing:
+  step: Synthesis
+  setup_wns_ns: 15.467
+  setup_tns_ns: 0.0
+  fmax_mhz: 221
+  hold_wns_ns: 0.22
+  hold_tns_ns: 0.0
+power_uw:
+  dynamic_uw: 767.2723
+  leakage_uw: 63.0317
+signoff_steps:
+  synthesis: success
+  floorplan: success
+  place: success
+  cts: success
+  legalization: success
+  timing_optimization: success
+  route: ongoing_timeout_1200s
