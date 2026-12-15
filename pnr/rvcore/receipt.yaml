@@ -2,7 +2,7 @@ platform: ics55
 pdk_version: v1.10.102
 design: mkRvcoreBare_0
 toolchain: ecc 0.1.0a12 (yosys, dreamplace, sizer)
-flow: rtl2gds (stopped at route after 1200s detail-route cap at default core_util)
+flow: rtl2gds (stopped at route after 1200s detail-route cap at default core_util and 1200s from-floorplan cap at core_util=0.35)
 frequency_mhz: 50.0
 cells: 22141
 area_um2: 46069.52
@@ -25,3 +25,10 @@ signoff_steps:
   legalization: success
   timing_optimization: success
   route: ongoing_timeout_1200s
+core_util_035_retry:
+  floorplan: success (0:0:5)
+  placement: success (0:2:43)
+  cts: success (0:0:48)
+  legalization: success (0:0:9)
+  timing_optimization: success (0:1:43)
+  route: ongoing_timeout_1200s (DetailedRouter iter 1/9 11:58, 53517 violations, rss 5241MB; stopped in iter 2/9 at 1200s cap)
