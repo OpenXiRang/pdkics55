@@ -1,34 +1,65 @@
 platform: ics55
 pdk_version: v1.10.102
 design: mkRvcoreBare_0
-toolchain: ecc 0.1.0a12 (yosys, dreamplace, sizer)
-flow: rtl2gds (stopped at route after 1200s detail-route cap at default core_util and 1200s from-floorplan cap at core_util=0.35)
+toolchain: ecc 0.1.0a12 (yosys, dreamplace, sizer, iRT, iRCX, iSTA, iLVS, iDRC)
+flow: rtl2gds (floorplan.core_util=0.22, place.target_density=0.25, route.bottom_layer=MET2, route.top_layer=MET5)
 frequency_mhz: 50.0
-cells: 22141
-area_um2: 46069.52
+synth_cells: 22141
+synth_area_um2: 46069.52
 seq_area_um2: 10515.12
+die_bbox_um:
+  - 0.0
+  - 0.0
+  - 459.8
+  - 460.4
+die_area_um2: 211691.92
+core_area_um2: 208027.12
+core_utilization: 0.2905
+post_route_instances: 81358
+post_route_nets: 25660
+post_route_io_pins: 740
+gds_bytes: 63269488
+gds_sha256: dfa2f6d3391a37cfe26b93c33b8d7d7f20cb6ff9fc2684192bd2bd6d91dbb5b7
+drc_violations: 0
+lvs_open: 0
+lvs_short: 0
+lvs_connected_pct: 100.0
 timing:
-  step: Synthesis
-  setup_wns_ns: 15.467
-  setup_tns_ns: 0.0
-  fmax_mhz: 221
-  hold_wns_ns: 0.22
-  hold_tns_ns: 0.0
-power_uw:
-  dynamic_uw: 767.2723
-  leakage_uw: 63.0317
+  step: sta (post-RCX, 13/13 corners)
+  typ_25_typical:
+    setup_wns_ns: 14.955
+    setup_tns_ns: 0.0
+    fmax_mhz: 198
+    hold_wns_ns: 0.149
+    hold_tns_ns: 0.0
+  worst_setup_max_125_cworst:
+    setup_wns_ns: 9.697
+    setup_tns_ns: 0.0
+    fmax_mhz: 97
+    hold_wns_ns: 0.278
+    hold_tns_ns: 0.0
+  best_min_m40_cbest:
+    setup_wns_ns: 16.952
+    fmax_mhz: 328
+    hold_wns_ns: 0.092
+power_uw_typ_25:
+  internal_uw: 1067.3
+  switching_uw: 403.5076
+  dynamic_uw: 1470.8
+  leakage_uw: 21.8258
 signoff_steps:
-  synthesis: success
-  floorplan: success
-  place: success
-  cts: success
-  legalization: success
-  timing_optimization: success
-  route: ongoing_timeout_1200s
-core_util_035_retry:
-  floorplan: success (0:0:5)
-  placement: success (0:2:43)
-  cts: success (0:0:48)
-  legalization: success (0:0:9)
-  timing_optimization: success (0:1:43)
-  route: ongoing_timeout_1200s (DetailedRouter iter 1/9 11:58, 53517 violations, rss 5241MB; stopped in iter 2/9 at 1200s cap)
+  synthesis: success (0:4:30)
+  lec: incomplete (0:3:17, SAT equiv_induct)
+  floorplan: success (0:0:6)
+  placement: success (0:3:0)
+  cts: success (0:1:3)
+  legalization: success (0:0:12)
+  timing_optimization: success (0:2:2)
+  routing: success (0:1:59)
+  filler: success (0:0:22)
+  rcx: success (0:1:43)
+  sta: success (0:38:3, 13/13 corners)
+  lvs: success (0:0:48, 0 open, 0 short)
+  drc: success (0:0:44, 0 violations)
+  postroutelec: unstart
+  harden: unstart (depends on postroutelec)

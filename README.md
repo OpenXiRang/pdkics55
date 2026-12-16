@@ -44,7 +44,7 @@ $ ran build <target> --target pdkics55
 ### Physical Signoff (ICS55 55nm)
 
 - `pnr/gpio/receipt.yaml` (`mkGpioWrap_16`, `ecc 0.1.0a12` `rtl2gds` @ `50 MHz`): `gpio_Harden.gds` (`20,524` B, sha256 `ceb7f39416a4`), `829` cells, `2,112.04 um^2`, post-RCX STA `setup WNS=19.004 ns` (`Fmax=1004 MHz`), `hold WNS=0.254 ns`, `LVS`/`DRC`/`postRouteLec`/`Harden` 全通过。
-- `pnr/rvcore/receipt.yaml` (`mkRvcoreBare_0`, `ecc 0.1.0a12` @ `50 MHz`): `Synthesis`/`Floorplan`/`place`/`CTS`/`legalization`/`Timing optimization` 通过（`22,141` cells，`46,069.52 um^2`，`setup WNS=15.467 ns`，`Fmax=221 MHz`）；默认密度及 `core_util=0.35` 复跑（`DetailedRouter` iter 1/9 耗时 `11:58`、iter 2/9 超 `1200s` 有界上限）均卡在 `route` 阶段。
+- `pnr/rvcore/receipt.yaml` (`mkRvcoreBare_0`, `ecc 0.1.0a12` `rtl2gds` @ `50 MHz`, `core_util=0.22`, `target_density=0.25`, `MET2..MET5`): `Synthesis` 通过（`22,141` cells，`46,069.52 um^2`），`Floorplan` → `Placement` → `CTS` → `Legalization` → `TimingOpt` → `Route` (`0:1:59`) → `Filler` → `RCX` → `STA` (13/13 corners 零违例，`TYP_25` `Fmax=198 MHz`，`MAX_125/Cworst` `Fmax=97 MHz`) → `iLVS` (`0` open / `0` short) → `iDRC` (`0` violations) 全通过；产出 `rvcore_022_drc.gds` (`63,269,488` B, `459.8 x 460.4 um^2`)。`price/pdkics55.yaml` 已扩展至 `106` 项实测。
 
 <hr>
 

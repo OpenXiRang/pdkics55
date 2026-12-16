@@ -796,3 +796,43 @@ entries:
     error:
       bound: 0.05
       sign: over
+  jpeg:
+    base:
+      fixed: 45447.92
+    error:
+      bound: 0.05
+      sign: over
+    sta: false
+    note: 'ecc synthesis 实测 (360s 有界, sta: false)'
+  fft:
+    base:
+      fixed: 52894.24
+    error:
+      bound: 0.05
+      sign: over
+    sta: false
+    note: 'ecc synthesis 实测 (360s 有界, sta: false)'
+  npu:
+    base:
+      fixed: 99083.88
+    error:
+      bound: 0.05
+      sign: over
+    sta: false
+    note: 'ecc synthesis 实测 (360s 有界, sta: false)'
+  sram:
+    base:
+      fixed: 23799.44
+    error:
+      bound: 0.05
+      sign: over
+    sta: false
+    note: 'ecc synthesis 实测 (words=64, sta: false)'
+  eth:
+    base:
+      fixed: 41384.84
+    error:
+      bound: 0.05
+      sign: over
+    sta: false
+    note: 'ecc synthesis 实测 (bufWords=64, sta: false)'
