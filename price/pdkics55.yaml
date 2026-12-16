@@ -576,6 +576,14 @@ entries:
       sign: over
     sta: true
     note: ecc syn_sta 实测
+  rvcore:
+    base:
+      fixed: 46069.52
+    error:
+      bound: 0.05
+      sign: over
+    sta: true
+    note: ecc syn_sta 实测 (mkRvcoreBare_0)
   rvdbg:
     base:
       fixed: 2885.68
