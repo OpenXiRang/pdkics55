@@ -18,6 +18,8 @@ provides:
 - tech.clk
 - tech.pwr
 - tech.phy
+- tech.phy.oversample
+- tech.phy.ddr_dfi
 - tech.flow
 deps:
   xrabi: ^0.1
