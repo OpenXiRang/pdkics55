@@ -102,16 +102,16 @@ entries:
     note: 纯组合线束 (0 FF) + OpenSTA set_max_delay 10ns 实测
   blitter:
     base:
-      fixed: 1362.2
-    cells: 666
+      fixed: 1345.12
+    cells: 650
     error:
       bound: 0.05
       sign: over
     sta: true
     wns_ns: 0.0
     tns_ns: 0.0
-    slack_ns: 7.57
-    fmax_mhz: 411.52
+    slack_ns: 7.61
+    fmax_mhz: 418.41
     note: yosys + OpenSTA (ics55_LLSC_H7CR_typ_tt_1p2_25_nldm.lib) 实测
   bridge:
     base:
@@ -231,8 +231,8 @@ entries:
     note: ecc syn_sta 实测
   dcls:
     base:
-      fixed: 787.36
-    cells: 319
+      fixed: 788.48
+    cells: 321
     error:
       bound: 0.05
       sign: over
@@ -260,8 +260,8 @@ entries:
     note: ecc syn_sta 实测
   dsi:
     base:
-      fixed: 192.36
-    cells: 50
+      fixed: 182.84
+    cells: 51
     error:
       bound: 0.05
       sign: over
@@ -281,16 +281,16 @@ entries:
     note: ecc syn_sta 实测
   edp:
     base:
-      fixed: 225.68
-    cells: 97
+      fixed: 228.48
+    cells: 96
     error:
       bound: 0.05
       sign: over
     sta: true
     wns_ns: 0.0
     tns_ns: 0.0
-    slack_ns: 9.23
-    fmax_mhz: 1298.7
+    slack_ns: 9.21
+    fmax_mhz: 1265.82
     note: yosys + OpenSTA (ics55_LLSC_H7CR_typ_tt_1p2_25_nldm.lib) 实测
   efuse:
     base:
@@ -442,16 +442,16 @@ entries:
     note: ecc syn_sta 实测
   hrpwm:
     base:
-      fixed: 316.68
-    cells: 162
+      fixed: 333.48
+    cells: 165
     error:
       bound: 0.05
       sign: over
     sta: true
     wns_ns: 0.0
     tns_ns: 0.0
-    slack_ns: 9.03
-    fmax_mhz: 1030.93
+    slack_ns: 9.05
+    fmax_mhz: 1052.63
     note: yosys + OpenSTA (ics55_LLSC_H7CR_typ_tt_1p2_25_nldm.lib) 实测
   hwpe:
     base:
@@ -519,16 +519,16 @@ entries:
     note: ecc syn_sta 实测
   isp:
     base:
-      fixed: 177.8
-    cells: 65
+      fixed: 3769.36
+    cells: 1802
     error:
       bound: 0.05
       sign: over
     sta: true
     wns_ns: 0.0
     tns_ns: 0.0
-    slack_ns: 9.57
-    fmax_mhz: 2325.58
+    slack_ns: 5.07
+    fmax_mhz: 202.84
     note: yosys + OpenSTA (ics55_LLSC_H7CR_typ_tt_1p2_25_nldm.lib) 实测
   jesd204:
     base:
@@ -577,16 +577,16 @@ entries:
     note: ecc syn_sta 实测
   lpddr4:
     base:
-      fixed: 86.8
-    cells: 38
+      fixed: 130.76
+    cells: 55
     error:
       bound: 0.05
       sign: over
     sta: true
     wns_ns: 0.0
     tns_ns: 0.0
-    slack_ns: 9.43
-    fmax_mhz: 1754.39
+    slack_ns: 9.28
+    fmax_mhz: 1388.89
     note: yosys + OpenSTA (ics55_LLSC_H7CR_typ_tt_1p2_25_nldm.lib) 实测
   lpic:
     base:
@@ -684,16 +684,16 @@ entries:
     note: ecc syn_sta 实测
   opi:
     base:
-      fixed: 4347.28
-    cells: 2237
+      fixed: 21946.68
+    cells: 10543
     error:
       bound: 0.05
       sign: over
     sta: true
     wns_ns: 0.0
     tns_ns: 0.0
-    slack_ns: 8.65
-    fmax_mhz: 740.74
+    slack_ns: 3.98
+    fmax_mhz: 166.11
     note: yosys + OpenSTA (ics55_LLSC_H7CR_typ_tt_1p2_25_nldm.lib) 实测
   otbn:
     base:
@@ -897,16 +897,16 @@ entries:
     note: ecc syn_sta 实测
   sinc3:
     base:
-      fixed: 3206.56
-    cells: 1231
+      fixed: 3193.12
+    cells: 1204
     error:
       bound: 0.05
       sign: over
     sta: true
     wns_ns: 0.0
     tns_ns: 0.0
-    slack_ns: 6.11
-    fmax_mhz: 257.07
+    slack_ns: 6.17
+    fmax_mhz: 261.1
     note: yosys + OpenSTA (ics55_LLSC_H7CR_typ_tt_1p2_25_nldm.lib) 实测
   spacewire:
     base:
