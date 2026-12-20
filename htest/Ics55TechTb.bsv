@@ -7,11 +7,12 @@ import Ics55Tech::*;
 
 (* synthesize *)
 module mkIcs55TechTb(Empty);
-  TechSramIfc#(8, 32) sram <- mkIcs55Sram(16);
-  TechPadIfc#(4)      pad  <- mkIcs55Pad;
-  TechClkIfc          clk  <- mkIcs55Clk(2);
-  TechPwrIfc          pwr  <- mkIcs55Pwr;
-  TechPhyIfc          phy  <- mkIcs55Phy;
+  TechSramIfc#(8, 32)     sram   <- mkIcs55Sram(16);
+  TechPadIfc#(4)          pad    <- mkIcs55Pad;
+  TechClkIfc              clk    <- mkIcs55Clk(2);
+  TechPwrIfc              pwr    <- mkIcs55Pwr;
+  TechPhyIfc              phy    <- mkIcs55Phy;
+  TechPhyGroupIfc#(2, 10) serdes <- mkIcs55SerdesPma(1);
 
   Reg#(Bit#(4)) st <- mkReg(0);
 
@@ -31,15 +32,28 @@ module mkIcs55TechTb(Empty);
     pwr.ctrl(True, False, False);
     phy.laneCtrl(True, True, 0);
 
-    if (st == 0)
+    if (st == 0) begin
+      serdes.laneCtrl(True, True, 3'd2, 2'b11);
+      serdes.txSym({10'h0FA, 10'h305});
       sram.req(True, TechSramReq { addr: 8'h02, write: True, wdata: 32'hA5A5_1234, wstrb: 4'hF });
-    else if (st == 1)
+    end else if (st == 1) begin
+      serdes.laneCtrl(True, True, 3'd2, 2'b00);
+      serdes.txSym({10'h0FA, 10'h305});
       sram.req(True, TechSramReq { addr: 8'h02, write: False, wdata: 0, wstrb: 0 });
-    else
+    end else begin
+      serdes.laneCtrl(True, True, 3'd2, 2'b00);
+      serdes.txSym({10'h0FA, 10'h305});
       sram.req(False, unpack(0));
+    end
   endrule
 
   rule step;
+    if (st == 1) begin
+      if (serdes.pllLock || serdes.cdrLock != 2'b00) begin
+        $display("FAIL Ics55 SerDes power-down guard failed");
+        $finish(1);
+      end
+    end
     if (st == 2) begin
       if (!sram.rvalid || sram.rdata != 32'hA5A5_1234) begin
         $display("FAIL Ics55 Sram mismatch rdata=%h", sram.rdata);
@@ -53,7 +67,13 @@ module mkIcs55TechTb(Empty);
         $display("FAIL Ics55 Clk/Pwr/Phy check");
         $finish(1);
       end
-      $display("PASS Ics55TechTb: TechAbi sockets verified");
+    end
+    if (st == 5) begin
+      if (!serdes.pllLock || serdes.cdrLock != 2'b11 || serdes.rxSym != {10'h0FA, 10'h305}) begin
+        $display("FAIL Ics55 SerDes PMA pll=%b cdr=%b rx=%h", serdes.pllLock, serdes.cdrLock, serdes.rxSym);
+        $finish(1);
+      end
+      $display("PASS Ics55TechTb: TechAbi + all-digital SerDes PMA verified");
       $finish(0);
     end
     st <= st + 1;
