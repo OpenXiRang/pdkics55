@@ -1,0 +1,153 @@
+package: designs/soc_thesis
+platform: ics55
+target_repo: OpenXiRang/pdkics55
+top_mpw: SocThesisMpw
+top_frame: FrameSocThesisMpw
+features:
+- smp_amp_dual_hart
+- coherent_l1_cache
+- noc_2x2_xy
+- eth_crc32_mac
+- safe_boot_rom
+- dft_jtag_idcode
+- upf_power_domains
+frequency_mhz: 50.0
+status: signed_off_rtl2gds_harden
+toolchain: ecc 0.1.0a12 (yosys, dreamplace, sizer, iRT, iRCX, iSTA, iLVS, yosys_lec,
+  iDRC, Harden)
+pdk_version: v1.10.102
+synth_cells: 2062
+synth_area_um2: 6549.2
+post_route_area_um2: 11379.0
+gds_file: soc_thesis_mpw_Harden.gds
+gds_bytes: 18474
+gds_sha256: 7d4ac1f4bfe313785643f41516b57233cd3adc4f579e44a99c90ed2e7713062a
+klayout_drc_violations: 0
+drc_violations: 0
+lvs_violations: 0
+lvs_open: 0
+lvs_short: 0
+post_route_lec: success
+harden: success
+initial_lec: incomplete
+checklist_summary:
+  passed: 33
+  blocked: 1
+  attention: 0
+  unavailable: 0
+  blocked_reason: initial_lec incomplete (post_route_lec success)
+setup_tns_ns: 0.0
+hold_tns_ns: 0.0
+sta_corners_count: 13
+sta_corners:
+  MAX_125_Cworst:
+    setup_wns_ns: 17.953
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 488
+    hold_wns_ns: 0.332
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  MAX_125_RCworst:
+    setup_wns_ns: 18.075
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 519
+    hold_wns_ns: 0.327
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  MIN_m40_Cbest:
+    setup_wns_ns: 19.401
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 1670
+    hold_wns_ns: 0.115
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  MIN_m40_Cworst:
+    setup_wns_ns: 19.363
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 1571
+    hold_wns_ns: 0.117
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  MIN_m40_RCbest:
+    setup_wns_ns: 19.379
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 1610
+    hold_wns_ns: 0.116
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  MIN_m40_RCworst:
+    setup_wns_ns: 19.396
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 1655
+    hold_wns_ns: 0.115
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  ML_125_Cbest:
+    setup_wns_ns: 19.341
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 1517
+    hold_wns_ns: 0.12
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  ML_125_Cworst:
+    setup_wns_ns: 19.294
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 1417
+    hold_wns_ns: 0.123
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  ML_125_RCbest:
+    setup_wns_ns: 19.314
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 1457
+    hold_wns_ns: 0.122
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  ML_125_RCworst:
+    setup_wns_ns: 19.334
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 1502
+    hold_wns_ns: 0.12
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  TYP_25_TYPICAL:
+    setup_wns_ns: 19.004
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 1004
+    hold_wns_ns: 0.174
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  WCL_m40_Cworst:
+    setup_wns_ns: 18.012
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 503
+    hold_wns_ns: 0.327
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  WCL_m40_RCworst:
+    setup_wns_ns: 18.127
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 534
+    hold_wns_ns: 0.321
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+power_typ_25:
+  internal_uw: 302.6869
+  switching_uw: 87.5352
+  dynamic_uw: 390.2221
+  leakage_uw: 1.1865
+unit_tb: PASS (idcode=20260055)
+frame_tb: PASS
