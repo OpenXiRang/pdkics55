@@ -1,0 +1,155 @@
+package: designs/soc_mcu
+platform: ics55
+target_repo: OpenXiRang/pdkics55
+top_mpw: SocMcuMpw
+top_frame: FrameSocMcuMpw
+io_cell: IC055L_GPIO3P3V
+io_limit: 73
+frame_io_width: 66
+max_single_file_mb: 100
+frequency_mhz: 50.0
+status: signed_off_rtl2gds_harden
+klayout_drc_violations: 0
+macro_note: ECOS MPW 1 mm x 1 mm / 73 IO frame; optional TMHDSP SRAM/ROM/PLL macros
+  from ECOS Factory; no upstream BSIM SPICE card
+reference_pnr_receipts:
+  pnr/gpio/receipt.yaml:
+    design: mkGpioWrap_16
+    gds_bytes: 20524
+    gds_sha256: ceb7f39416a4b04cc5f1d1402c1d9816357d0da9af7d01a8d8db1248ec436363
+  pnr/rvcore/receipt.yaml:
+    design: mkRvcoreBare_0
+    gds_bytes: 63269488
+    gds_sha256: dfa2f6d3391a37cfe26b93c33b8d7d7f20cb6ff9fc2684192bd2bd6d91dbb5b7
+    drc_violations: 0
+    lvs_open: 0
+    lvs_short: 0
+toolchain: ecc 0.1.0a12 (yosys, dreamplace, sizer, iRT, iRCX, iSTA, iLVS, yosys_lec,
+  iDRC, Harden)
+pdk_version: v1.10.102
+synth_cells: 398
+synth_area_um2: 1373.4
+post_route_area_um2: 2352.0
+gds_file: soc_mcu_mpw_Harden.gds
+gds_bytes: 11496
+gds_sha256: e9c763a68405ac4487de9d7188e7b0a215d2e70363ad68ea851401ad94874b1b
+drc_violations: 0
+lvs_violations: 0
+lvs_open: 0
+lvs_short: 0
+post_route_lec: success
+harden: success
+initial_lec: incomplete
+setup_tns_ns: 0.0
+hold_tns_ns: 0.0
+sta_corners_count: 13
+sta_corners:
+  MAX_125_Cworst:
+    setup_wns_ns: 18.804
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 836
+    hold_wns_ns: 0.295
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  MAX_125_RCworst:
+    setup_wns_ns: 18.846
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 867
+    hold_wns_ns: 0.293
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  MIN_m40_Cbest:
+    setup_wns_ns: 19.589
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 2431
+    hold_wns_ns: 0.107
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  MIN_m40_Cworst:
+    setup_wns_ns: 19.575
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 2351
+    hold_wns_ns: 0.108
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  MIN_m40_RCbest:
+    setup_wns_ns: 19.581
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 2386
+    hold_wns_ns: 0.108
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  MIN_m40_RCworst:
+    setup_wns_ns: 19.586
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 2418
+    hold_wns_ns: 0.107
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  ML_125_Cbest:
+    setup_wns_ns: 19.543
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 2186
+    hold_wns_ns: 0.11
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  ML_125_Cworst:
+    setup_wns_ns: 19.525
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 2107
+    hold_wns_ns: 0.111
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  ML_125_RCbest:
+    setup_wns_ns: 19.533
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 2142
+    hold_wns_ns: 0.111
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  ML_125_RCworst:
+    setup_wns_ns: 19.54
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 2173
+    hold_wns_ns: 0.11
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  TYP_25_TYPICAL:
+    setup_wns_ns: 19.367
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 1580
+    hold_wns_ns: 0.164
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  WCL_m40_Cworst:
+    setup_wns_ns: 18.788
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 825
+    hold_wns_ns: 0.284
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+  WCL_m40_RCworst:
+    setup_wns_ns: 18.826
+    tns_ns: 0.0
+    setup_nvp: 0
+    fmax_mhz: 852
+    hold_wns_ns: 0.283
+    hold_tns_ns: 0.0
+    hold_nvp: 0
+power_synth_ss_1p08_125:
+  dynamic_uw: 45.95
+  leakage_uw: 1.3216
+unit_tb: PASS (idcode=10520055)
+frame_tb: PASS (io_oe=0 under reset)
