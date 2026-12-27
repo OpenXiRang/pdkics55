@@ -1,0 +1,53 @@
+platform: ics55
+pdk_version: v1.10.102
+design: mkSourceSyncDdrFormalTop
+source_repo: xrphy (0 upper-layer changes)
+toolchain: ecc 0.1.0a12 (yosys, yosys_lec, dreamplace, sizer, rcx, sta, lvs, drc,
+  harden)
+flow: rtl2gds
+frequency_mhz: 50.0
+achieved_fmax_mhz: 923
+gds_file: serdes_ssd_Harden.gds
+gds_bytes: 13366
+gds_sha256: 27e25d7ce7aa0bd0652f8fc9512b86bb19543f4c383a29ea9c4bed0e1130b534
+die_area_um2: 1599.84
+core_area_um2: 1295.84
+core_utilization: 0.4
+stdcell_area_um2: 659.0
+cells: 286
+seq_cells: 49
+comb_cells: 184
+io_pins: 87
+nets: 225
+drc_violations: 0
+lvs_status: match
+timing:
+  corners_passed: 13
+  corners_total: 13
+  setup_wns_ns: 18.92
+  setup_tns_ns: 0.0
+  hold_wns_ns: 0.09
+  hold_tns_ns: 0.0
+  typ_setup_wns_ns: 19.45
+  typ_hold_wns_ns: 0.15
+  violating_endpoints: 0
+power_mw:
+  total_mw: 0.03
+  dynamic_mw: 0.03
+  leakage_mw: 0.0
+signoff_steps:
+  synthesis: success
+  lec: success
+  floorplan: success
+  placement: success
+  cts: success
+  legalization: success
+  timing_optimization: success
+  routing: success
+  filler: success
+  rcx: success
+  sta: success
+  lvs: success
+  postroutelec: success
+  drc: success
+  harden: success

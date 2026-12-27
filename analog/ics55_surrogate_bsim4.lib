@@ -1,0 +1,6 @@
+* model_provenance: surrogate_calibrated
+* Open BSIM4 level=54 55nm 1.2V proxy model calibrated solely from plaintext
+* ics55/cells.yaml & ics55/rules.yaml (L=0.055u, VDD=1.2V). Zero touch to any
+* upstream encrypted .PROT files (BP32 boundary strictly preserved).
+.model nmos55 nmos (level=54 version=4.8.2 vth0=0.32 u0=0.036 tox=1.8e-9)
+.model pmos55 pmos (level=54 version=4.8.2 vth0=-0.34 u0=0.013 tox=1.8e-9)

@@ -13,6 +13,9 @@ module mkIcs55TechTb(Empty);
   TechPwrIfc              pwr    <- mkIcs55Pwr;
   TechPhyIfc              phy    <- mkIcs55Phy;
   TechPhyGroupIfc#(2, 10) serdes <- mkIcs55SerdesPma(1);
+  TechPiIfc#(2, 6)          spi    <- mkIcs55SerdesPi;
+  TechFrontEndIfc#(2, 4, 4) sfe    <- mkIcs55SerdesFrontEnd;
+  TechDiffIoIfc#(2)         sio    <- mkIcs55SerdesDiffIo;
 
   Reg#(Bit#(4)) st <- mkReg(0);
 
@@ -35,13 +38,25 @@ module mkIcs55TechTb(Empty);
     if (st == 0) begin
       serdes.laneCtrl(True, True, 3'd2, 2'b11);
       serdes.txSym({10'h0FA, 10'h305});
+      spi.setPhaseCode(12'h2A5, True);
+      sfe.driveTxSst(8'hAA, False);
+      sfe.setVrefOffset(12'h004);
+      sio.ioCtrl(True, True, True);
       sram.req(True, TechSramReq { addr: 8'h02, write: True, wdata: 32'hA5A5_1234, wstrb: 4'hF });
     end else if (st == 1) begin
       serdes.laneCtrl(True, True, 3'd2, 2'b00);
+      spi.setPhaseCode(12'h2A5, True);
+      sfe.driveTxSst(8'hAA, False);
+      sfe.setVrefOffset(12'h004);
+      sio.ioCtrl(True, True, True);
       serdes.txSym({10'h0FA, 10'h305});
       sram.req(True, TechSramReq { addr: 8'h02, write: False, wdata: 0, wstrb: 0 });
     end else begin
       serdes.laneCtrl(True, True, 3'd2, 2'b00);
+      spi.setPhaseCode(12'h2A5, True);
+      sfe.driveTxSst(8'hAA, False);
+      sfe.setVrefOffset(12'h004);
+      sio.ioCtrl(True, True, True);
       serdes.txSym({10'h0FA, 10'h305});
       sram.req(False, unpack(0));
     end
@@ -69,6 +84,10 @@ module mkIcs55TechTb(Empty);
       end
     end
     if (st == 5) begin
+      if (!spi.piLocked || sfe.rxSample != 8'hAA || sio.losDetect != 2'b00) begin
+        $display("FAIL Ics55 SerDes leaves pi=%b rx=%h los=%b", spi.piLocked, sfe.rxSample, sio.losDetect);
+        $finish(1);
+      end
       if (!serdes.pllLock || serdes.cdrLock != 2'b11 || serdes.rxSym != {10'h0FA, 10'h305}) begin
         $display("FAIL Ics55 SerDes PMA pll=%b cdr=%b rx=%h", serdes.pllLock, serdes.cdrLock, serdes.rxSym);
         $finish(1);

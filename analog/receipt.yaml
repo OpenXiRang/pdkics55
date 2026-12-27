@@ -1,0 +1,24 @@
+target: pdkics55
+capability: tech.phy.oversample
+model_provenance: surrogate_calibrated
+upstream_encrypted_untouched: true
+model_card: analog/ics55_surrogate_bsim4.lib
+xr_tech_003_parity:
+  serdes_pi: PASS
+  serdes_fe: PASS
+  serdes_diffio: PASS
+serdes_ngspice_bsim4:
+  vdd_v: 1.2
+  pi_code_steps:
+  - 0
+  - 16
+  - 32
+  - 48
+  pi_delay_ps:
+  - 63.86
+  - 79.37
+  - 94.06
+  - 108.38
+  delay_monotonic: true
+  diff_eye_vpp_mv: 1311.2
+  tx_trise_20_80_ps: 21.18
