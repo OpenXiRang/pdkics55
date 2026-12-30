@@ -20,7 +20,7 @@
 
 ### PriceABI Calibration
 
-- **Entries**: `120/120` measured packages (`price/pdkics55.yaml`, `sta: true`, `100 MHz` corner, `WNS`/`TNS`/`Fmax` measured across all 12 silicon domains including partitioned `ipsec/pqc` at `233.1 MHz`).
+- **Entries**: `122/122` measured packages (`price/pdkics55.yaml`, `sta: true`, `100 MHz` corner, `WNS`/`TNS`/`Fmax` measured across all 12 silicon domains including partitioned `ipsec/pqc` at `233.1 MHz`).
 - **Views**: `hwsrc/Ics55Tech.bsv` (SRAM, IO Pad, Clock, Power, and PHY sockets) and `ics55/*.yaml` (standard cell, SRAM/ROM compiler, `PLL_TOP`, DDR PHY, and IO cell facts).
 
 ### Physical Signoff

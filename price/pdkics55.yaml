@@ -1124,27 +1124,27 @@ entries:
     note: yosys + ics55_LLSC_H7CL_typ_tt_1p2_25_nldm.lib + OpenSTA 实测
   acmp:
     base:
-      fixed: 705.98
+      fixed: 849.52
     error:
       bound: 0.05
       sign: over
-    cells: 0
+    cells: 328
     sta: true
     wns_ns: 0.0
     tns_ns: 0.0
-    slack_ns: 7.72
-    fmax_mhz: 439.39
-    note: scaled from ORFS sky130hd OpenSTA (no local ics55 lib)
+    slack_ns: 8.54
+    fmax_mhz: 684.93
+    note: yosys + ics55_LLSC_H7CL_typ_tt_1p2_25_nldm.lib + OpenSTA 实测
   ble:
     base:
-      fixed: 1730.86
+      fixed: 2078.72
     error:
       bound: 0.05
       sign: over
-    cells: 0
+    cells: 790
     sta: true
     wns_ns: 0.0
     tns_ns: 0.0
-    slack_ns: 7.28
-    fmax_mhz: 368.02
-    note: scaled from ORFS sky130hd OpenSTA (no local ics55 lib)
+    slack_ns: 8.65
+    fmax_mhz: 740.74
+    note: yosys + ics55_LLSC_H7CL_typ_tt_1p2_25_nldm.lib + OpenSTA 实测
